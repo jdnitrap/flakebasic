@@ -5,6 +5,13 @@
 #   printf '%s\n' 'YOUR_PASSWORD' | nix run github:TheOlympusCloud/nixos-manager -- hash-password \
 #     | sudo tee /var/lib/secrets/nixos-manager-password >/dev/null
 #   sudo chmod 600 /var/lib/secrets/nixos-manager-password
+#
+# GitHub HTTPS push uses *your* gh credentials, copied into the console home
+# (ProtectSystem=strict cannot read /var/lib/secrets for the helper file):
+#   /var/lib/nixos-manager/.git-credentials   # https://USER:TOKEN@github.com (mode 600)
+#   /var/lib/secrets/nixos-manager.env        # GIT_CONFIG_* → credential.helper=store
+# Refresh: gh auth token | sudo -u nixos-manager tee /var/lib/nixos-manager/.git-credentials
+# Keep remote as plain https://github.com/… (no token in the URL). Never commit these files.
 {
   flake.modules.nixos."nixos-manager-console" =
     { inputs, config, pkgs, lib, ... }:
@@ -22,6 +29,8 @@
         passwordHashFile = "/var/lib/secrets/nixos-manager-password";
         # Fleet the console owns (template layout). Dendritic flakebasic stays separate.
         remote = "https://github.com/jdnitrap/flakebasic3.git";
+        # GitHub HTTPS credentials for push (see header comment).
+        environmentFile = "/var/lib/secrets/nixos-manager.env";
         # Zenbook can build; set false later if checks are too heavy.
         checks.build = true;
       };
