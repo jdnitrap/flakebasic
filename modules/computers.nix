@@ -73,7 +73,7 @@ in
       features.containers
       features.syncthing
       features.zenbook-um3406ga-syncthing
-      # Base of operations: stock nixos-manager UI for the flakebasic3 fleet.
+      # Base of operations: Flake Management console for the flakebasic3 fleet.
       features.nixos-manager-console
       # Design B: mesh secrets sidecar (machines pull after Tailscale join).
       features.fleet-secrets-sidecar
