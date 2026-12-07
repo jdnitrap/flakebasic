@@ -1,0 +1,113 @@
+# This is the menu. Each computer is a list of feature names.
+# A feature file under modules/features does nothing until a computer lists it.
+# Disk layout: prefer hosts/<name>/hardware-configuration.nix in the flake;
+# fall back to /etc/nixos/hardware-configuration.nix when that file is missing (--impure).
+{ config, inputs, lib, ... }:
+let
+  features = config.flake.modules.nixos;
+
+  impureHardware = /etc/nixos/hardware-configuration.nix;
+  impureCheck = builtins.tryEval (builtins.pathExists impureHardware);
+  impureFound = impureCheck.success && impureCheck.value;
+
+  # Flake-local hardware per host (pure). Path is relative to this file (modules/).
+  hostHardware = hostName: ../hosts/${hostName}/hardware-configuration.nix;
+  hostHardwareModules = hostName:
+    let
+      p = hostHardware hostName;
+      check = builtins.tryEval (builtins.pathExists p);
+    in
+    if check.success && check.value then [ p ]
+    else lib.optional impureFound impureHardware;
+
+  everyComputer = [
+    features.fallback-root
+    features.hardware-support
+    features.printing
+    features.locale
+    features.sound
+    features.state-version
+    features.packages
+    features.boot
+    features.networking
+    features.users
+    features.flatpak
+    features.flakes
+    features.laptop
+    features.hm-core
+    features.home-shell
+    features.home-git
+    features.home-editors
+  ];
+
+  computer = hostName: extras:
+    inputs.nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules =
+        everyComputer
+        ++ extras
+        ++ [ { networking.hostName = hostName; } ]
+        ++ hostHardwareModules hostName;
+    };
+in
+{
+  flake.nixosConfigurations = {
+    zenbook-um3406ga = computer "zenbook-um3406ga" [
+      features.gnome
+      features.zenbook-um3406ga-desktop
+      features.zenbook-um3406ga-host
+      features.host-zenbook-um3406ga-setup
+      features.autologin
+      features.bluetooth
+      features.openssh
+      features.loose-reverse-path
+      features.tailscale
+      features.zenbook-um3406ga-tailscale
+      features.assistants
+      features.adguard
+      features.dns-lock
+      features.opensnitch
+      features.apparmor
+      features.local-ai
+      features.containers
+      features.syncthing
+      features.zenbook-um3406ga-syncthing
+    ];
+
+    ilenovo = computer "ilenovo" [
+      features.gnome
+      features.host-ilenovo-setup
+    ];
+
+    inixos = computer "inixos" [
+      features.icewm
+      features.lightdm
+      features.host-inixos-setup
+      features.autologin
+      features.bluetooth
+      features.loose-reverse-path
+      features.tailscale
+      features.nextcloud
+      features.onlyoffice
+      features.inixos-host
+    ];
+
+    # MSI Katana 15 — Plasma, Sweet, NVIDIA PRIME, gaming, OpenRGB.
+    katana = computer "katana" [
+      features.plasma
+      features.plasma-qol
+      features.host-katana-setup
+      features.katana-host
+      features.katana-sweet
+      features.katana-nvidia
+      features.gaming
+      features.openrgb
+      features.syncthing
+      features.katana-syncthing
+      features.bluetooth
+      features.tailscale
+      features.containers
+    ];
+  };
+}
