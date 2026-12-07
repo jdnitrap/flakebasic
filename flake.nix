@@ -10,9 +10,6 @@
     # Fleet console (manages jdnitrap/flakebasic3, not this dendritic tree).
     nixos-manager.url = "github:TheOlympusCloud/nixos-manager";
     nixos-manager.inputs.nixpkgs.follows = "nixpkgs";
-    # Push-deploy CLI for flakebasic3 (colmenaHive); 0.6+ needed — not pkgs.colmena.
-    colmena.url = "github:nix-community/colmena";
-    colmena.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
