@@ -54,6 +54,26 @@
         "type": "github"
       }
     },
+    "nixos-manager": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796227555,
+        "narHash": "sha256-3wDe0EpycF8lUuw3pyqdeawoD6+Cwqp9chUvPs/+vhY=",
+        "owner": "TheOlympusCloud",
+        "repo": "nixos-manager",
+        "rev": "57141cae4647d11851e3a6d1251cb5e4a8cb1b55",
+        "type": "github"
+      },
+      "original": {
+        "owner": "TheOlympusCloud",
+        "repo": "nixos-manager",
+        "type": "github"
+      }
+    },
     "nixpkgs": {
       "locked": {
         "lastModified": 1796288735,
@@ -90,6 +110,7 @@
         "flake-parts": "flake-parts",
         "home-manager": "home-manager",
         "import-tree": "import-tree",
+        "nixos-manager": "nixos-manager",
         "nixpkgs": "nixpkgs"
       }
     }

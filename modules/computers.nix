@@ -73,6 +73,8 @@ in
       features.containers
       features.syncthing
       features.zenbook-um3406ga-syncthing
+      # Base of operations: stock nixos-manager UI for the flakebasic3 fleet.
+      features.nixos-manager-console
     ];
 
     ilenovo = computer "ilenovo" [
