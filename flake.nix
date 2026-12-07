@@ -7,6 +7,9 @@
     import-tree.url = "github:denful/import-tree";
     home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
+    # Fleet console (manages jdnitrap/flakebasic3, not this dendritic tree).
+    nixos-manager.url = "github:TheOlympusCloud/nixos-manager";
+    nixos-manager.inputs.nixpkgs.follows = "nixpkgs";
   };
 
   outputs =
