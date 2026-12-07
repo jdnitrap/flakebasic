@@ -75,6 +75,8 @@ in
       features.zenbook-um3406ga-syncthing
       # Base of operations: stock nixos-manager UI for the flakebasic3 fleet.
       features.nixos-manager-console
+      # Push-deploy CLI for flakebasic3 over Tailscale (alongside comin pull).
+      features.colmena
     ];
 
     ilenovo = computer "ilenovo" [
