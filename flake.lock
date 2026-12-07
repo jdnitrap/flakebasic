@@ -61,11 +61,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796626147,
-        "narHash": "sha256-1260GR31JNCzE/NPSkDhOYrKqdgY2SLYE2NZlyxbEq8=",
+        "lastModified": 1796627909,
+        "narHash": "sha256-XmMRdqVCJ6eKk/JLTwpa1lM8Z/Lq7Ny0KwOVN47dl/w=",
         "owner": "jdnitrap",
         "repo": "flake-management",
-        "rev": "64d3b04a1f300c57fe4867d37bc8a45ed06d08c1",
+        "rev": "0751b822b5f73374b750971e907ba2a9cd8c49fb",
         "type": "github"
       },
       "original": {
