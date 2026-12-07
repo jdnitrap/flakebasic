@@ -61,16 +61,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227555,
-        "narHash": "sha256-3wDe0EpycF8lUuw3pyqdeawoD6+Cwqp9chUvPs/+vhY=",
-        "owner": "TheOlympusCloud",
-        "repo": "nixos-manager",
-        "rev": "57141cae4647d11851e3a6d1251cb5e4a8cb1b55",
+        "lastModified": 1796626147,
+        "narHash": "sha256-1260GR31JNCzE/NPSkDhOYrKqdgY2SLYE2NZlyxbEq8=",
+        "owner": "jdnitrap",
+        "repo": "flake-management",
+        "rev": "64d3b04a1f300c57fe4867d37bc8a45ed06d08c1",
         "type": "github"
       },
       "original": {
-        "owner": "TheOlympusCloud",
-        "repo": "nixos-manager",
+        "owner": "jdnitrap",
+        "repo": "flake-management",
         "type": "github"
       }
     },
