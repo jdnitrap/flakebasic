@@ -1,5 +1,6 @@
-# Flake Management console on this machine (zenbook base of operations).
+# Flake Management console appliance (hostname `console` in computers.nix).
 # Manages the fleet repo flakebasic3 — not this dendritic flakebasic tree.
+# Prefer the lean `console` host; do not stack this on a desktop like zenbook.
 # Password hash file (root-only) must exist before the service starts:
 #   sudo install -d -m 700 /var/lib/secrets
 #   printf '%s\n' 'YOUR_PASSWORD' | nix run github:jdnitrap/flake-management -- hash-password \
@@ -24,7 +25,7 @@
         listen = "0.0.0.0:8080";
         author = {
           name = "John";
-          email = "john@zenbook-um3406ga";
+          email = "john@console";
         };
         passwordHashFile = "/var/lib/secrets/nixos-manager-password";
         # Fleet the console owns (flakebasic3). Dendritic flakebasic stays separate.
@@ -33,7 +34,7 @@
         environmentFile = "/var/lib/secrets/nixos-manager.env";
         # Auto-detect olympus vs dendritic from the working copy (computers.nix / manager/).
         layout = "auto";
-        # Zenbook can build; set false later if checks are too heavy.
+        # Dedicated console box: build checks on by default (most of the machine is for this).
         checks.build = true;
         # Public DNS inside the service only (host may keep dns-lock).
         checks.dns = [

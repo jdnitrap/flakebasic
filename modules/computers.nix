@@ -50,9 +50,46 @@ let
         ++ [ { networking.hostName = hostName; } ]
         ++ hostHardwareModules hostName;
     };
+
+  # Lean appliance hosts: no desktop / HM / flatpak / sound / printing / laptop stack.
+  # Most CPU/RAM stay available for Flake Management (eval, checks, Colmena).
+  everyConsole = [
+    features.fallback-root
+    # No hardware-support (desktop firmware/unfree); console-host stays lean for VMs.
+    features.locale
+    features.state-version
+    features.boot
+    features.networking
+    features.users
+    features.flakes
+  ];
+
+  consoleComputer = hostName: extras:
+    inputs.nixpkgs.lib.nixosSystem {
+      system = "x86_64-linux";
+      specialArgs = { inherit inputs; };
+      modules =
+        everyConsole
+        ++ extras
+        ++ [ { networking.hostName = hostName; } ]
+        ++ hostHardwareModules hostName;
+    };
 in
 {
   flake.nixosConfigurations = {
+    # Dedicated Flake Management appliance (Boxes VM / future bare metal).
+    # Install: hostname `console`, then:
+    #   sudo nixos-rebuild switch --flake .#console --impure
+    # (Replace hosts/console/hardware-configuration.nix after first real disk layout.)
+    console = consoleComputer "console" [
+      features."console-host"
+      features.openssh
+      features.tailscale
+      features."nixos-manager-console"
+      features."fleet-secrets-sidecar"
+      features.colmena
+    ];
+
     zenbook-um3406ga = computer "zenbook-um3406ga" [
       features.gnome
       features.zenbook-um3406ga-desktop
@@ -73,12 +110,6 @@ in
       features.containers
       features.syncthing
       features.zenbook-um3406ga-syncthing
-      # Base of operations: Flake Management console for the flakebasic3 fleet.
-      features.nixos-manager-console
-      # Design B: mesh secrets sidecar (machines pull after Tailscale join).
-      features.fleet-secrets-sidecar
-      # Push-deploy CLI for flakebasic3 over Tailscale (alongside comin pull).
-      features.colmena
     ];
 
     ilenovo = computer "ilenovo" [
