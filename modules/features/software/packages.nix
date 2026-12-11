@@ -10,6 +10,7 @@
       git
       gnome-software
       gh
+      github-desktop
       flatpak
       wireguard-tools
       obsidian

@@ -155,8 +155,8 @@ in
       features.host-probook-setup
     ];
 
-    # hp_computer — Plasma daily driver (Admin + John via everyComputer users;
-    # Flatpak + printing + laptop/sound/networking via everyComputer).
+    # hp_computer — Plasma 6 + SDDM + plasma-qol (still no Sweet theme).
+    # Admin + John, Flatpak, printing, git/gh via everyComputer packages.
     hp_computer = computer "hp_computer" [
       features.plasma
       features.plasma-qol
@@ -165,6 +165,9 @@ in
       features.bluetooth
       features.openssh
       features.tailscale
+      features.assistants
+      features.syncthing
+      features.hp_computer-syncthing
     ];
   };
 }
