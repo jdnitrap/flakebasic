@@ -38,6 +38,7 @@ let
     features.home-shell
     features.home-git
     features.home-editors
+    features.nixos-containers
   ];
 
   computer = hostName: extras:
@@ -62,6 +63,7 @@ let
     features.networking
     features.users
     features.flakes
+    features.nixos-containers
   ];
 
   consoleComputer = hostName: extras:
@@ -109,7 +111,6 @@ in
       # Hermes + Ollama + model pulls (replaces standalone local-ai on this host).
       features.hermes
       features.containers
-      features.nixos-containers
       features.syncthing
       features.zenbook-syncthing
     ];
