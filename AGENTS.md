@@ -29,6 +29,8 @@ the name passed to `computer`.
 sudo nixos-rebuild switch --impure --flake "/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#zenbook"
 sudo nixos-rebuild switch --impure --flake "/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#inixos"
 sudo nixos-rebuild switch --flake "/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#katana"
+sudo nixos-rebuild switch --impure --flake "/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#probook"
+sudo nixos-rebuild switch --impure --flake "/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#hp_computer"
 ```
 
 Add `--impure` when a host still relies on `/etc/nixos/hardware-configuration.nix` (no `hosts/<name>/hardware-configuration.nix`).
