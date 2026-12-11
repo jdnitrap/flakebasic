@@ -7,14 +7,12 @@
   {
     networking.networkmanager.wifi.powersave = false;
 
-    # Hard-off Hermes/Ollama/LACT so a stale feature list cannot bring back the
-    # boot hang (model oneshot / After=multi-user deadlock). AdGuard is on via
-    # computers.nix; duckduckgo list runs after multi-user.
+    # Hard-off Hermes/Ollama so a stale feature list cannot bring back the
+    # boot hang (model oneshot). AdGuard is on via computers.nix; duckduckgo
+    # list runs after multi-user.
     services.ollama.enable = lib.mkForce false;
-    services.lact.enable = lib.mkForce false;
     systemd.services.ollama-hermes-models.enable = lib.mkForce false;
     systemd.services.ollama-model-loader.enable = lib.mkForce false;
-    systemd.services.lactd.enable = lib.mkForce false;
 
     # Let user John run nix develop / rust-overlay builds (bind-mount resolv.conf
     # fails under strict sandbox; --option sandbox false is ignored for untrusted users).
