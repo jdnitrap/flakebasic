@@ -7,19 +7,13 @@
   {
     networking.networkmanager.wifi.powersave = false;
 
-    # Hard-off: commenting features in computers.nix is not enough if an old
-    # generation or stale rebuild still pulls hermes/adguard. These mkForce
-    # lines keep zenbook boot free of the 2-min ollama-hermes-models oneshot
-    # and AdGuard boot DNS fetches.
+    # Hard-off Hermes/Ollama/LACT so a stale feature list cannot bring back the
+    # boot hang (model oneshot / After=multi-user deadlock). AdGuard is on via
+    # computers.nix; duckduckgo list runs after multi-user.
     services.ollama.enable = lib.mkForce false;
-    services.adguardhome.enable = lib.mkForce false;
-    # LACT also ships After=multi-user + WantedBy=multi-user; keep it off here.
     services.lact.enable = lib.mkForce false;
     systemd.services.ollama-hermes-models.enable = lib.mkForce false;
     systemd.services.ollama-model-loader.enable = lib.mkForce false;
-    systemd.services.adguard-duckduckgo-list.enable = lib.mkForce false;
-    systemd.services.adguard-duckduckgo-list.wantedBy = lib.mkForce [ ];
-    systemd.services.nixos-dns-lock.enable = lib.mkForce false;
     systemd.services.lactd.enable = lib.mkForce false;
 
     # Let user John run nix develop / rust-overlay builds (bind-mount resolv.conf
