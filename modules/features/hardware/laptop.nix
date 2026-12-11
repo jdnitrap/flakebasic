@@ -1,6 +1,9 @@
 # Shared laptop QoL: power, trim, firmware updates, memory safety, journal, tmpfs.
-# PPD unit ships After=display-manager; that races GNOME/Plasma session start.
-# Start before the DM so Quick Settings / PowerDevil see profiles at login.
+#
+# Upstream PPD/LACT units use After=multi-user.target (PPD also After=display-manager)
+# while WantedBy=multi-user. That deadlocks boot: multi-user waits for them, they wait
+# for multi-user, GDM never starts, plymouth-quit-wait hangs. Empty After= in a drop-in
+# resets the vendor list (systemd.unit(5)).
 {
   flake.modules.nixos."laptop" =
   { config, pkgs, lib, ... }:
@@ -8,11 +11,13 @@
   {
     services.fstrim.enable = true;
     services.power-profiles-daemon.enable = true;
-    systemd.services.power-profiles-daemon = {
-      wantedBy = lib.mkForce [ "multi-user.target" ];
-      after = lib.mkForce [ ];
-      before = [ "display-manager.service" "graphical.target" ];
-    };
+    systemd.services.power-profiles-daemon.wantedBy = lib.mkForce [ "multi-user.target" ];
+    environment.etc."systemd/system/power-profiles-daemon.service.d/00-boot-order.conf".text = ''
+      [Unit]
+      After=
+      After=basic.target dbus.socket
+      Before=multi-user.target display-manager.service graphical.target
+    '';
     services.fwupd.enable = true;
 
     services.smartd.enable = true;
@@ -25,6 +30,11 @@
     zramSwap.enable = true;
     services.earlyoom.enable = true;
     services.lact.enable = true;
+    environment.etc."systemd/system/lactd.service.d/00-boot-order.conf".text = ''
+      [Unit]
+      After=
+      After=basic.target
+    '';
 
     nix.optimise.automatic = true;
 
