@@ -20,6 +20,8 @@
       vulkan-tools
       libva-utils
       smartmontools
+      screen
+      tmux
     ];
   }
 ;
