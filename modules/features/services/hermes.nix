@@ -45,21 +45,22 @@
       pullScript = pkgs.writeShellScript "ollama-ensure-hermes-models" ''
         set -euo pipefail
         export OLLAMA_HOST="''${OLLAMA_HOST:-127.0.0.1:11434}"
-        # HTTP readiness is more reliable at boot than `ollama list` (CLI can fail
-        # while the daemon is already serving /api/tags).
+        # ollama CLI panics if HOME is unset (that used to burn ~2 min every boot).
+        export HOME="''${HOME:-/var/lib/ollama}"
+        # Probe the daemon over HTTP; avoid `ollama list` for readiness.
         for i in $(seq 1 60); do
           if ${pkgs.curl}/bin/curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags" >/dev/null; then
             break
           fi
           sleep 2
         done
-        ${pkgs.curl}/bin/curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags" >/dev/null || {
+        tags=$(${pkgs.curl}/bin/curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags") || {
           echo "ollama daemon not ready on $OLLAMA_HOST" >&2
           exit 1
         }
-        have=$(${ollamaBin} list | awk 'NR>1 {print $1}')
+        have=$(printf '%s' "$tags" | ${pkgs.jq}/bin/jq -r '.models[]?.name // empty')
         for m in ${lib.escapeShellArgs models}; do
-          if echo "$have" | grep -Fxq "$m"; then
+          if printf '%s\n' "$have" | ${pkgs.gnugrep}/bin/grep -Fxq "$m"; then
             echo "ollama: already have $m"
           else
             echo "ollama: pulling $m"
@@ -108,6 +109,11 @@
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
+          # Match ollama.service; CLI requires HOME (panic otherwise).
+          Environment = [
+            "HOME=/var/lib/ollama"
+            "OLLAMA_HOST=127.0.0.1:11434"
+          ];
           # Large pulls must not abort mid-download on a short default timeout.
           TimeoutStartSec = "2h";
           ExecStart = "${pullScript}";
