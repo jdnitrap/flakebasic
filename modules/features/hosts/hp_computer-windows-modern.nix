@@ -11,8 +11,8 @@
 
     windows-modern-src = pkgs.fetchzip {
       url = "https://github.com/Jeysef/KDE-Windows-Modern/releases/download/v${version}/KDE-Windows-Modern-${version}.zip";
-      # Unpacked top-level KDE-Windows-Modern-1.2.6/ (stripRoot)
-      hash = "sha256-Q5qqYzAlcJ2TnlbrVMVe/It5rJyJWViQNkNfL9Sxz48=";
+      # Unpacked top-level KDE-Windows-Modern-1.2.6/ (stripRoot); verified on hpcomputer dry/build
+      hash = "sha256-qAMjtxrDaQ+h7uYdhMIrkZNfgZh+lQ9Cob+vCDqCWpk=";
     };
 
     win10os-cursors-src = pkgs.fetchFromGitHub {
