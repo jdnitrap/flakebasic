@@ -109,8 +109,9 @@ in
       # features.dns-lock
       features.opensnitch
       features.apparmor
-      # Hermes/Ollama off (boot oneshot 2-min wait is gone with this feature).
+      # No Hermes / Ollama / local-ai on zenbook — keeps boot free of model oneshots.
       # features.hermes
+      # features.local-ai
       features.containers
       features.syncthing
       features.zenbook-syncthing
