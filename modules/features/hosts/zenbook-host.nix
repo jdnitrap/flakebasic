@@ -7,6 +7,18 @@
   {
     networking.networkmanager.wifi.powersave = false;
 
+    # Hard-off: commenting features in computers.nix is not enough if an old
+    # generation or stale rebuild still pulls hermes/adguard. These mkForce
+    # lines keep zenbook boot free of the 2-min ollama-hermes-models oneshot
+    # and AdGuard boot DNS fetches.
+    services.ollama.enable = lib.mkForce false;
+    services.adguardhome.enable = lib.mkForce false;
+    systemd.services.ollama-hermes-models.enable = lib.mkForce false;
+    systemd.services.ollama-model-loader.enable = lib.mkForce false;
+    systemd.services.adguard-duckduckgo-list.enable = lib.mkForce false;
+    systemd.services.adguard-duckduckgo-list.wantedBy = lib.mkForce [ ];
+    systemd.services.nixos-dns-lock.enable = lib.mkForce false;
+
     # Let user John run nix develop / rust-overlay builds (bind-mount resolv.conf
     # fails under strict sandbox; --option sandbox false is ignored for untrusted users).
     # Needed for vault RustOS pure rust-overlay pin. Revisit sandbox later.
