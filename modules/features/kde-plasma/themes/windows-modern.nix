@@ -1,17 +1,16 @@
-# Windows Modern (Win11-like) Plasma 6 — system default for every user on hp_computer.
-# Assets from Jeysef/KDE-Windows-Modern v1.2.6 + Win10OS cursors land in the store.
-# Dark is the machine default via /etc/xdg + a Plasma-session oneshot for all accounts.
-# Light stays installed (System Settings → Global Theme). QML applets ship; C++
-# tray/icontasks plugins are skipped (need Plasma-matched builds).
+# Optional Plasma theme: Windows Modern (Win11-like).
+# Opt-in via computers.nix: features.kde-plasma-windows-modern
+# Dark is the machine default for every user; Light stays selectable in Settings.
+# QML applets ship; C++ tray/icontasks plugins are skipped (need Plasma-matched builds).
 {
-  flake.modules.nixos."hp_computer-windows-modern" =
+  flake.modules.nixos."kde-plasma-windows-modern" =
   { pkgs, lib, ... }:
   let
     version = "1.2.6";
 
     windows-modern-src = pkgs.fetchzip {
       url = "https://github.com/Jeysef/KDE-Windows-Modern/releases/download/v${version}/KDE-Windows-Modern-${version}.zip";
-      # Unpacked top-level KDE-Windows-Modern-1.2.6/ (stripRoot); verified on hpcomputer dry/build
+      # Unpacked top-level KDE-Windows-Modern-1.2.6/ (stripRoot); verified on hpcomputer build
       hash = "sha256-qAMjtxrDaQ+h7uYdhMIrkZNfgZh+lQ9Cob+vCDqCWpk=";
     };
 
@@ -163,7 +162,7 @@
       '';
     };
 
-    # Apply Dark LNF for whoever starts a Plasma session (Admin, John, …).
+    # Apply Dark LNF for whoever starts a Plasma session.
     systemd.user.services.windows-modern-theme = {
       description = "Apply Windows Modern Dark as the Plasma look-and-feel";
       wantedBy = [ "graphical-session.target" ];

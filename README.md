@@ -20,7 +20,7 @@ Hardware: `hosts/<hostname>/hardware-configuration.nix` when present (pure; kata
 | inixos | IceWM + LightDM | `home/host-inixos-setup` | Nextcloud, OnlyOffice |
 | katana | Plasma + SDDM | `home/host-katana-setup` | MSI Katana 15; Sweet via nixpkgs (`sweet-nova`/`sweet`/`candy-icons`) + Sweet SDDM/Kvantum; NVIDIA PRIME, gaming, OpenRGB, Syncthing (John) |
 | probook | (placeholder) | `home/host-probook-setup` | HP ProBook x360 11 G1 EE; fill features later |
-| hp_computer | Plasma + SDDM + plasma-qol | `home/host-hp_computer-setup` | Plasma 6; **Windows Modern Dark** system default (all users); light also installed; Admin + John; Flatpak/printing/git/gh; Grok + Claude; Syncthing Documents; BT, SSH, Tailscale |
+| hp_computer | Plasma + SDDM + plasma-qol | `home/host-hp_computer-setup` | Plasma 6 stock theme; Admin + John; Flatpak/printing/git/gh; Grok + Claude; Syncthing Documents; BT, SSH, Tailscale. Optional Plasma themes: `modules/features/kde-plasma/themes/` (e.g. `kde-plasma-windows-modern`) |
 
 Home Manager core (shell/git/editors + Grok PATH) is on every computer via `everyComputer`.
 Per-host DE prefs are **not** shared `home-desktop-*` modules — each machine has `home/host-<name>-setup.nix`.

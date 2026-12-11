@@ -12,6 +12,7 @@ the name passed to `computer`.
 - `modules/features/home/host-<name>-setup.nix` — **per-host Home Manager** (DE and machine prefs for John). Do not share one `home-desktop-*` across machines that may diverge.
 - Shared HM on everyComputer: `home-shell` / `home-git` / `home-editors` (+ `hm-core`).
 - `modules/features/hosts/` — machine-only NixOS facts (`zenbook-host`, `katana-host`, `katana-sweet`, `katana-nvidia`, …).
+- `modules/features/kde-plasma/themes/` — **optional** Plasma look-and-feel packs (inert until listed). Example: `features.kde-plasma-windows-modern`. See that folder’s README.
 - Hardware: prefer `hosts/<hostname>/hardware-configuration.nix` in the flake (pure). If missing, fall back to `/etc/nixos/hardware-configuration.nix` (needs `--impure`). Do not commit secrets.
 - Katana Sweet: nixpkgs `sweet-nova` + `sweet` + `candy-icons` + `sweet-folders`; GitHub `Sweet-kde` + **`Sweet-sddm-v2`**; local `hosts/katana/wallpapers/` (Plymouth + Sweet-Wallpapers); OpenRGB `hosts/katana/openrgb/Magenta.orp`. Cutover notes: `hosts/katana/CUTOVER.md`.
 
