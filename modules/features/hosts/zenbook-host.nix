@@ -7,6 +7,12 @@
   {
     networking.networkmanager.wifi.powersave = false;
 
+    # Let user John run nix develop / rust-overlay builds (bind-mount resolv.conf
+    # fails under strict sandbox; --option sandbox false is ignored for untrusted users).
+    # Needed for vault RustOS pure rust-overlay pin. Revisit sandbox later.
+    nix.settings.trusted-users = [ "root" "John" ];
+    nix.settings.sandbox = "relaxed";
+
     environment.systemPackages = with pkgs; [ asusctl ];
 
     services.asusd.enable = true;
