@@ -45,14 +45,15 @@
       pullScript = pkgs.writeShellScript "ollama-ensure-hermes-models" ''
         set -euo pipefail
         export OLLAMA_HOST="''${OLLAMA_HOST:-127.0.0.1:11434}"
-        # Wait until the daemon answers (pull talks to the server; models land in its store).
+        # HTTP readiness is more reliable at boot than `ollama list` (CLI can fail
+        # while the daemon is already serving /api/tags).
         for i in $(seq 1 60); do
-          if ${ollamaBin} list >/dev/null 2>&1; then
+          if ${pkgs.curl}/bin/curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags" >/dev/null; then
             break
           fi
           sleep 2
         done
-        ${ollamaBin} list >/dev/null 2>&1 || {
+        ${pkgs.curl}/bin/curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags" >/dev/null || {
           echo "ollama daemon not ready on $OLLAMA_HOST" >&2
           exit 1
         }
@@ -90,15 +91,25 @@
         config.services.ollama.package
       ];
 
-      # Pull models after Ollama is up; skip ones already on disk.
+      # Pull models after boot is up. WantedBy multi-user alone would block graphical
+      # until pulls finish (or until a failed readiness wait ends ~2 min).
       systemd.services.ollama-hermes-models = {
         description = "Ensure Ollama models used by Hermes are present";
-        after = [ "ollama.service" ];
-        wants = [ "ollama.service" ];
+        after = [
+          "multi-user.target"
+          "ollama.service"
+          "network-online.target"
+        ];
+        wants = [
+          "ollama.service"
+          "network-online.target"
+        ];
         wantedBy = [ "multi-user.target" ];
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
+          # Large pulls must not abort mid-download on a short default timeout.
+          TimeoutStartSec = "2h";
           ExecStart = "${pullScript}";
         };
       };
