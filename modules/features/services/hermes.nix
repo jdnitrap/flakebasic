@@ -1,7 +1,7 @@
 # Combined Hermes + Ollama stack for a host rebuild from scratch.
-# - Ollama (Vulkan iGPU) with 64K context (Hermes-friendly)
+# - Ollama (Vulkan iGPU) configured as a system unit, but not started at boot
 # - hermes-agent CLI from NousResearch flake
-# - oneshot pulls the models currently used on zenbook (skip if already present)
+# - `hermes` wrapper: start ollama if needed, ensure models, then run Hermes
 # - John’s Hermes config points at local Ollama (gpt-oss:20b default)
 #
 # Enable with features.hermes on a host (zenbook). Do not also need local-ai
@@ -18,7 +18,7 @@
     let
       system = pkgs.stdenv.hostPlatform.system;
       hermesPkg = inputs.hermes-agent.packages.${system}.default;
-      ollamaBin = "${config.services.ollama.package}/bin/ollama";
+      ollamaPkg = config.services.ollama.package;
       models = [
         "gpt-oss:20b"
         "qwen3.5:9b"
@@ -42,40 +42,58 @@
             cli:
               show_reasoning: true
       '';
-      pullScript = pkgs.writeShellScript "ollama-ensure-hermes-models" ''
-        set -euo pipefail
-        export OLLAMA_HOST="''${OLLAMA_HOST:-127.0.0.1:11434}"
-        # ollama CLI panics if HOME is unset (that used to burn ~2 min every boot).
-        export HOME="''${HOME:-/var/lib/ollama}"
-        # Probe the daemon over HTTP; avoid `ollama list` for readiness.
-        for i in $(seq 1 60); do
-          if ${pkgs.curl}/bin/curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags" >/dev/null; then
-            break
+
+      # Terminal entrypoint: bring up Ollama on demand, then Hermes.
+      hermesWrapped = pkgs.writeShellApplication {
+        name = "hermes";
+        runtimeInputs = [
+          pkgs.curl
+          pkgs.gnugrep
+          pkgs.gawk
+          pkgs.systemd
+          ollamaPkg
+        ];
+        text = ''
+          set -euo pipefail
+          export OLLAMA_HOST="''${OLLAMA_HOST:-127.0.0.1:11434}"
+
+          if ! curl -sf --max-time 1 "http://$OLLAMA_HOST/api/tags" >/dev/null; then
+            echo "hermes: starting ollama.service..."
+            systemctl start ollama.service
+            for _ in $(seq 1 60); do
+              if curl -sf --max-time 1 "http://$OLLAMA_HOST/api/tags" >/dev/null; then
+                break
+              fi
+              sleep 0.5
+            done
+            curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags" >/dev/null || {
+              echo "hermes: ollama did not become ready on $OLLAMA_HOST" >&2
+              exit 1
+            }
           fi
-          sleep 2
-        done
-        tags=$(${pkgs.curl}/bin/curl -sf --max-time 2 "http://$OLLAMA_HOST/api/tags") || {
-          echo "ollama daemon not ready on $OLLAMA_HOST" >&2
-          exit 1
-        }
-        have=$(printf '%s' "$tags" | ${pkgs.jq}/bin/jq -r '.models[]?.name // empty')
-        for m in ${lib.escapeShellArgs models}; do
-          if printf '%s\n' "$have" | ${pkgs.gnugrep}/bin/grep -Fxq "$m"; then
-            echo "ollama: already have $m"
-          else
-            echo "ollama: pulling $m"
-            ${ollamaBin} pull "$m"
-          fi
-        done
-      '';
+
+          have=$(ollama list | awk 'NR>1 {print $1}')
+          for m in ${lib.escapeShellArgs models}; do
+            if printf '%s\n' "$have" | grep -Fxq "$m"; then
+              :
+            else
+              echo "hermes: pulling missing model $m"
+              ollama pull "$m"
+            fi
+          done
+
+          exec ${hermesPkg}/bin/hermes "$@"
+        '';
+      };
     in
     {
-      # --- Ollama (same role as local-ai; hermes is the full stack) ---
       services.ollama = {
         enable = true;
         package = pkgs.ollama-vulkan;
         host = "127.0.0.1";
         port = 11434;
+        # Models are ensured by the hermes wrapper, not at boot.
+        loadModels = [ ];
         environmentVariables = {
           OLLAMA_CONTEXT_LENGTH = "65536";
           OLLAMA_KEEP_ALIVE = "30m";
@@ -85,45 +103,24 @@
         };
       };
 
+      # Install the unit and models dir, but do not start Ollama at boot.
+      systemd.services.ollama.wantedBy = lib.mkForce [ ];
+
       users.users.John.extraGroups = [ "render" ];
 
       environment.systemPackages = [
+        (lib.hiPrio hermesWrapped)
         hermesPkg
-        config.services.ollama.package
+        ollamaPkg
       ];
 
-      # Pull models after boot is up. WantedBy multi-user alone would block graphical
-      # until pulls finish (or until a failed readiness wait ends ~2 min).
-      systemd.services.ollama-hermes-models = {
-        description = "Ensure Ollama models used by Hermes are present";
-        after = [
-          "multi-user.target"
-          "ollama.service"
-          "network-online.target"
-        ];
-        wants = [
-          "ollama.service"
-          "network-online.target"
-        ];
-        wantedBy = [ "multi-user.target" ];
-        serviceConfig = {
-          Type = "oneshot";
-          RemainAfterExit = true;
-          # Match ollama.service; CLI requires HOME (panic otherwise).
-          Environment = [
-            "HOME=/var/lib/ollama"
-            "OLLAMA_HOST=127.0.0.1:11434"
-          ];
-          # Large pulls must not abort mid-download on a short default timeout.
-          TimeoutStartSec = "2h";
-          ExecStart = "${pullScript}";
-        };
-      };
-
-      # Hermes → local Ollama (managed for John so a reinstall is automatic).
       home-manager.users.John = {
         home.file.".hermes/config.yaml".text = hermesConfig;
-        home.packages = [ hermesPkg ];
+        # hiPrio wrapper wins over hermesPkg’s bare `hermes` on PATH.
+        home.packages = [
+          (lib.hiPrio hermesWrapped)
+          hermesPkg
+        ];
       };
     };
 }
