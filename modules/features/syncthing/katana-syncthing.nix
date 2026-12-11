@@ -11,13 +11,13 @@
       guiAddress = "127.0.0.1:8384";
 
       settings = {
-        devices.zenbook-um3406ga = {
+        devices.zenbook = {
           id = "6AGTOFV-MTCPT5G-4CG67CB-66LKOXL-6CLSPR3-FI7OJPB-GJOZYBG-OIKTJQ2";
         };
 
         folders.Documents = {
           path = "/home/John/Documents";
-          devices = [ "zenbook-um3406ga" ];
+          devices = [ "zenbook" ];
         };
       };
     };

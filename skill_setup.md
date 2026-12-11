@@ -249,7 +249,7 @@ When finishing a bring-up:
 Vault path: `/home/John/Sync Obsidian/Nixos/Flakes/flakebasic`.
 
 - Menu: `modules/computers.nix`. Hostname attribute = `networking.hostName`.
-- This Zenbook: **`zenbook-um3406ga`** (formerly nixasus). Others: **ilenovo** (GNOME), **inixos** (IceWM). Plasma feature exists for a future KDE host.
+- This Zenbook: **`zenbook`** (formerly nixasus). Others: **ilenovo** (GNOME), **inixos** (IceWM). Plasma feature exists for a future KDE host.
 - Keep the flakebasic feature-file layout. Port machine config into `modules/features/`; do not replace the menu with a flat `/etc/nixos` tree.
 - Pins: **`flake.lock`** (`nix flake update`). Do not use tack.
 - Rebuild: `sudo nixos-rebuild switch --flake "<vault>/flakebasic#<hostname>" --impure`.

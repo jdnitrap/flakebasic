@@ -1,5 +1,5 @@
 {
-  description = "NixOS for console (Flake Management appliance), zenbook-um3406ga, ilenovo, inixos, and katana";
+  description = "NixOS for console (Flake Management appliance), zenbook, ilenovo, inixos, and katana";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
