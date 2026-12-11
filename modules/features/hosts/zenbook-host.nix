@@ -13,11 +13,14 @@
     # and AdGuard boot DNS fetches.
     services.ollama.enable = lib.mkForce false;
     services.adguardhome.enable = lib.mkForce false;
+    # LACT also ships After=multi-user + WantedBy=multi-user; keep it off here.
+    services.lact.enable = lib.mkForce false;
     systemd.services.ollama-hermes-models.enable = lib.mkForce false;
     systemd.services.ollama-model-loader.enable = lib.mkForce false;
     systemd.services.adguard-duckduckgo-list.enable = lib.mkForce false;
     systemd.services.adguard-duckduckgo-list.wantedBy = lib.mkForce [ ];
     systemd.services.nixos-dns-lock.enable = lib.mkForce false;
+    systemd.services.lactd.enable = lib.mkForce false;
 
     # Let user John run nix develop / rust-overlay builds (bind-mount resolv.conf
     # fails under strict sandbox; --option sandbox false is ignored for untrusted users).
