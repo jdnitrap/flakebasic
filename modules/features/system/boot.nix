@@ -9,8 +9,8 @@
     boot.loader.systemd-boot.enable = true;
     boot.loader.efi.canTouchEfiVariables = true;
 
-    # Keep the boot menu short. Older generations are dropped from the menu.
-    boot.loader.systemd-boot.configurationLimit = 5;
+    # No configurationLimit: every system profile generation gets a boot entry.
+    # (ESP size is the real ceiling; prune with nix-collect-garbage -d when needed.)
 
     # Splash after the generation menu. Hides the boot text.
     boot.plymouth.enable = true;
