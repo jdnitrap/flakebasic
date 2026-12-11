@@ -104,9 +104,8 @@ in
       features.tailscale
       features.zenbook-tailscale
       features.assistants
-      # AdGuard + dns-lock off on zenbook for now.
-      # features.adguard
-      # features.dns-lock
+      features.adguard
+      features.dns-lock
       features.opensnitch
       features.apparmor
       # No Hermes / Ollama / local-ai on zenbook — keeps boot free of model oneshots.
