@@ -1,5 +1,5 @@
 # Shared Syncthing for John. Host GUI/folders/devices go in
-# zenbook-um3406ga-syncthing.nix / katana-syncthing.nix.
+# zenbook-syncthing.nix / katana-syncthing.nix.
 {
   flake.modules.nixos."syncthing" =
   { ... }:

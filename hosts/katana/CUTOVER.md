@@ -26,7 +26,7 @@ sudo nixos-rebuild boot --impure --expr 'let f = builtins.getFlake (toString /ho
 - Migrate home: copy/rsync `/home/admin` → `/home/John` (or move carefully), then fix ownership.
 - Syncthing (John): shared `modules/features/syncthing/syncthing.nix` plus host
   `katana-syncthing.nix` (GUI `http://127.0.0.1:8384`, folder **Documents** →
-  `/home/John/Documents`, device **zenbook-um3406ga**).
+  `/home/John/Documents`, device **zenbook**).
 - Keep Syncthing’s device ID stable: copy the existing
   `/home/John/.config/syncthing` (or old admin config) into place before the
   first start. A fresh config gets a new ID and zenbook will not recognize this

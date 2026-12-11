@@ -1,4 +1,4 @@
-# Tailscale client. zenbook-um3406ga adds SSH and DNS flags in zenbook-um3406ga-tailscale.nix.
+# Tailscale client. zenbook adds SSH and DNS flags in zenbook-tailscale.nix.
 # inixos publishes Nextcloud and OnlyOffice from modules/features/services/nextcloud.nix.
 {
   flake.modules.nixos."tailscale" = {

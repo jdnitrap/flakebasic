@@ -1,7 +1,7 @@
-# HM prefs for zenbook-um3406ga (GNOME). Other GNOME hosts get their own host-*-setup.
+# HM prefs for zenbook (GNOME). Other GNOME hosts get their own host-*-setup.
 # Shared shell/git/editors come from everyComputer.
 {
-  flake.modules.nixos."host-zenbook-um3406ga-setup" =
+  flake.modules.nixos."host-zenbook-setup" =
   { pkgs, lib, ... }:
 
   {

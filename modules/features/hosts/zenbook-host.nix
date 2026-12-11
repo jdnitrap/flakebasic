@@ -1,6 +1,6 @@
 # ASUS Zenbook 14 UM3406GA — asusd charge limit, BT soft-block unblock, asusctl.
 {
-  flake.modules.nixos."zenbook-um3406ga-host" =
+  flake.modules.nixos."zenbook-host" =
   { config, pkgs, lib, ... }:
 
   {

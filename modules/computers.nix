@@ -90,17 +90,17 @@ in
       features.colmena
     ];
 
-    zenbook-um3406ga = computer "zenbook-um3406ga" [
+    zenbook = computer "zenbook" [
       features.gnome
-      features.zenbook-um3406ga-desktop
-      features.zenbook-um3406ga-host
-      features.host-zenbook-um3406ga-setup
+      features.zenbook-desktop
+      features.zenbook-host
+      features.host-zenbook-setup
       features.autologin
       features.bluetooth
       features.openssh
       features.loose-reverse-path
       features.tailscale
-      features.zenbook-um3406ga-tailscale
+      features.zenbook-tailscale
       features.assistants
       features.adguard
       features.dns-lock
@@ -110,7 +110,7 @@ in
       features.hermes
       features.containers
       features.syncthing
-      features.zenbook-um3406ga-syncthing
+      features.zenbook-syncthing
     ];
 
     ilenovo = computer "ilenovo" [

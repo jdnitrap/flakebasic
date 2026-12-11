@@ -1,7 +1,7 @@
-# zenbook-um3406ga Syncthing details (GUI port, folders, devices).
+# zenbook Syncthing details (GUI port, folders, devices).
 # overrideFolders/Devices stay false in shared syncthing.nix, so GUI adds remain.
 {
-  flake.modules.nixos."zenbook-um3406ga-syncthing" = {
+  flake.modules.nixos."zenbook-syncthing" = {
     systemd.tmpfiles.rules = [
       "d /home/John/Documents 0755 John users -"
     ];
