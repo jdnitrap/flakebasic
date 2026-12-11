@@ -104,11 +104,11 @@ in
       features.tailscale
       features.zenbook-tailscale
       features.assistants
-      # Boot triage: adguard + dns-lock + hermes/ollama disabled (were hanging boot).
-      # features.adguard
-      # features.dns-lock
+      features.adguard
+      features.dns-lock
       features.opensnitch
       features.apparmor
+      # Hermes/Ollama left off on zenbook until boot/on-demand path is settled.
       # features.hermes
       features.containers
       features.syncthing
