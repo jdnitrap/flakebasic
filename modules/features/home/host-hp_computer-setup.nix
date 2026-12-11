@@ -1,5 +1,6 @@
-# HM prefs for hp_computer — keep Plasma stock (no custom theme / QoL packs).
-# Shared shell/git/editors come from everyComputer (John).
+# HM prefs for hp_computer (John). Theme is machine-wide via
+# features.hp_computer-windows-modern (/etc/xdg + systemd user service).
+# Shared shell/git/editors come from everyComputer.
 {
   flake.modules.nixos."host-hp_computer-setup" =
   { lib, ... }:
@@ -13,8 +14,8 @@
       };
 
       programs.bash.shellAliases = {
-        rebuild-boot = "sudo nixos-rebuild boot --impure --flake \"/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#hp_computer\"";
-        rebuild-switch = "sudo nixos-rebuild switch --impure --flake \"/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#hp_computer\"";
+        rebuild-boot = "sudo nixos-rebuild boot --flake \"/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#hp_computer\"";
+        rebuild-switch = "sudo nixos-rebuild switch --flake \"/home/John/Sync Obsidian/Nixos/Flakes/flakebasic#hp_computer\"";
       };
     };
   };

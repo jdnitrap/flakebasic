@@ -156,12 +156,13 @@ in
       features.host-probook-setup
     ];
 
-    # hp_computer — Plasma 6 + SDDM + plasma-qol (still no Sweet theme).
+    # hp_computer — Plasma 6 + SDDM + plasma-qol + Windows Modern (Win11) theme.
     # Admin + John, Flatpak, printing, git/gh via everyComputer packages.
     hp_computer = computer "hp_computer" [
       features.plasma
       features.plasma-qol
       features.hp_computer-host
+      features.hp_computer-windows-modern
       features.host-hp_computer-setup
       features.bluetooth
       features.openssh
