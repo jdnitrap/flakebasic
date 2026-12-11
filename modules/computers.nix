@@ -106,7 +106,8 @@ in
       features.dns-lock
       features.opensnitch
       features.apparmor
-      features.local-ai
+      # Hermes + Ollama + model pulls (replaces standalone local-ai on this host).
+      features.hermes
       features.containers
       features.syncthing
       features.zenbook-um3406ga-syncthing
