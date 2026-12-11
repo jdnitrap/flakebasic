@@ -1,9 +1,12 @@
 # ASUS Zenbook 14 UM3406GA — asusd charge limit, BT soft-block unblock, asusctl.
+# MediaTek MT7922: Wi-Fi power save off (avoids "link timed out" drops).
 {
   flake.modules.nixos."zenbook-host" =
   { config, pkgs, lib, ... }:
 
   {
+    networking.networkmanager.wifi.powersave = false;
+
     environment.systemPackages = with pkgs; [ asusctl ];
 
     services.asusd.enable = true;
