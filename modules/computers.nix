@@ -109,6 +109,7 @@ in
       # Hermes + Ollama + model pulls (replaces standalone local-ai on this host).
       features.hermes
       features.containers
+      features.nixos-containers
       features.syncthing
       features.zenbook-syncthing
     ];
@@ -146,6 +147,24 @@ in
       features.bluetooth
       features.tailscale
       features.containers
+    ];
+
+    # HP ProBook x360 11 G1 EE — placeholder (add desktop / features later).
+    probook = computer "probook" [
+      features.probook-host
+      features.host-probook-setup
+    ];
+
+    # hp_computer — Plasma daily driver (Admin + John via everyComputer users;
+    # Flatpak + printing + laptop/sound/networking via everyComputer).
+    hp_computer = computer "hp_computer" [
+      features.plasma
+      features.plasma-qol
+      features.hp_computer-host
+      features.host-hp_computer-setup
+      features.bluetooth
+      features.openssh
+      features.tailscale
     ];
   };
 }
