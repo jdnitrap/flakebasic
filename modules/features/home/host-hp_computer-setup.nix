@@ -1,6 +1,6 @@
-# HM prefs for hp_computer (John). Theme is machine-wide via
-# features.hp_computer-windows-modern (/etc/xdg + systemd user service).
-# Shared shell/git/editors come from everyComputer.
+# HM prefs for hp_computer — stock Plasma (no custom global theme).
+# Optional themes live under modules/features/kde-plasma/themes/; pick in computers.nix.
+# Shared shell/git/editors come from everyComputer (John).
 {
   flake.modules.nixos."host-hp_computer-setup" =
   { lib, ... }:
