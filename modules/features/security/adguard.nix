@@ -192,11 +192,17 @@
     # and search still resolve. This machine's DNS lock sends every
     # lookup through AdGuard, so the refresh runs after AdGuard is up.
     # A changed file restarts AdGuard so the new rules load.
+    # After multi-user so a failed/slow GitHub fetch cannot hold the boot target.
+    # Daily timer still refreshes; first post-boot run is optional via WantedBy.
     systemd.services.adguard-duckduckgo-list = {
       description = "Refresh the DuckDuckGo tracker list for AdGuard";
       wantedBy = [ "multi-user.target" ];
       wants = [ "adguardhome.service" "network-online.target" ];
-      after = [ "adguardhome.service" "network-online.target" ];
+      after = [
+        "multi-user.target"
+        "adguardhome.service"
+        "network-online.target"
+      ];
       serviceConfig = {
         Type = "oneshot";
         StateDirectory = "adguard-duckduckgo";

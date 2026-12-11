@@ -104,11 +104,12 @@ in
       features.tailscale
       features.zenbook-tailscale
       features.assistants
-      features.adguard
-      features.dns-lock
+      # AdGuard + dns-lock off on zenbook for now.
+      # features.adguard
+      # features.dns-lock
       features.opensnitch
       features.apparmor
-      # Hermes/Ollama left off on zenbook until boot/on-demand path is settled.
+      # Hermes/Ollama off (boot oneshot 2-min wait is gone with this feature).
       # features.hermes
       features.containers
       features.syncthing
