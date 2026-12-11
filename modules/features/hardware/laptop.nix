@@ -1,10 +1,8 @@
 # Shared laptop QoL: power, trim, firmware updates, memory safety, journal, tmpfs.
 #
-# Upstream PPD/LACT units use After=multi-user.target (PPD also After=display-manager)
-# while WantedBy=multi-user. That deadlocks boot: multi-user waits for them, they wait
-# for multi-user, GDM never starts, plymouth-quit-wait hangs.
-# unitConfig After = [ "" ... ] emits an empty After= first, which resets the vendor
-# list (systemd.unit(5)).
+# Upstream PPD uses After=multi-user.target / display-manager while WantedBy=multi-user.
+# That deadlocks boot (GDM never starts). unitConfig After = [ "" ... ] emits an empty
+# After= first, which resets the vendor list (systemd.unit(5)).
 {
   flake.modules.nixos."laptop" =
   { config, pkgs, lib, ... }:
@@ -38,15 +36,6 @@
 
     zramSwap.enable = true;
     services.earlyoom.enable = true;
-    services.lact.enable = true;
-    systemd.services.lactd = lib.mkIf config.services.lact.enable {
-      unitConfig = {
-        After = [
-          ""
-          "basic.target"
-        ];
-      };
-    };
 
     nix.optimise.automatic = true;
 
