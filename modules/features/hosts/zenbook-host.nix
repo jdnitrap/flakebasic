@@ -24,6 +24,8 @@
 
     services.asusd.enable = true;
     systemd.services.asusd.wantedBy = [ "multi-user.target" ];
+    # Let GNOME / power-profiles-daemon own Power Saver ↔ Performance. Do not
+    # force Quiet/Performance on AC/battery plug events.
     services.asusd.asusdConfig.text = ''
       (
           charge_control_end_threshold: 100,
@@ -33,9 +35,9 @@
           bat_command: "",
           platform_profile_linked_epp: true,
           platform_profile_on_battery: Quiet,
-          change_platform_profile_on_battery: true,
+          change_platform_profile_on_battery: false,
           platform_profile_on_ac: Performance,
-          change_platform_profile_on_ac: true,
+          change_platform_profile_on_ac: false,
           profile_quiet_epp: Power,
           profile_balanced_epp: BalancePower,
           profile_custom_epp: Performance,

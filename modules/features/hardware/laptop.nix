@@ -1,8 +1,10 @@
 # Shared laptop QoL: power, trim, firmware updates, memory safety, journal, tmpfs.
 #
-# Upstream PPD uses After=multi-user.target / display-manager while WantedBy=multi-user.
-# That deadlocks boot (GDM never starts). unitConfig After = [ "" ... ] emits an empty
-# After= first, which resets the vendor list (systemd.unit(5)).
+# Upstream PPD has After=multi-user + After=display-manager while also being pulled
+# into the boot graph; that races GNOME and can cycle. Reset After= (empty first
+# line, systemd.unit(5)), start before the display manager, and do not use
+# Before=multi-user with WantedBy=multi-user (that cycle leaves PPD inactive and
+# hides GNOME Power Saver / Balanced / Performance).
 {
   flake.modules.nixos."laptop" =
   { config, pkgs, lib, ... }:
@@ -19,7 +21,6 @@
           "dbus.socket"
         ];
         Before = [
-          "multi-user.target"
           "display-manager.service"
           "graphical.target"
         ];
