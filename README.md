@@ -15,7 +15,7 @@ Hardware: `hosts/<hostname>/hardware-configuration.nix` when present (pure; kata
 
 | Computer | Desktop | Home Manager setup module | Notes |
 |----------|---------|---------------------------|--------|
-| zenbook | GNOME | `home/host-zenbook-setup` | ASUS Zenbook; AdGuard stack; Ollama caps; asusd; assistants |
+| zenbook | GNOME | `home/host-zenbook-setup` | ASUS Zenbook; AdGuard stack; GNOME power profiles; assistants |
 | ilenovo | GNOME | `home/host-ilenovo-setup` | Slim menu; own HM so it can diverge from zenbook |
 | inixos | IceWM + LightDM | `home/host-inixos-setup` | Nextcloud, OnlyOffice |
 | katana | Plasma + SDDM | `home/host-katana-setup` | MSI Katana 15; Sweet via nixpkgs (`sweet-nova`/`sweet`/`candy-icons`) + Sweet SDDM/Kvantum; NVIDIA PRIME, gaming, OpenRGB, Syncthing (John) |
