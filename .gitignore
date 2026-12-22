@@ -4,3 +4,6 @@ result-*
 *.swp
 *~
 .DS_Store
+
+# Syncthing device IDs — keep off GitHub
+modules/features/syncthing/devices.local.nix

@@ -1,0 +1,7 @@
+# Copy to devices.local.nix (gitignored) for your own notes.
+# Do not put real IDs in tracked nix modules — pair devices in the Syncthing GUI.
+{
+  zenbook = "XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX";
+  katana = "XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX";
+  hp_computer = "XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX-XXXXXXX";
+}

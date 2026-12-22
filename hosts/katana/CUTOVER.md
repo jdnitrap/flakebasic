@@ -26,11 +26,11 @@ sudo nixos-rebuild boot --impure --expr 'let f = builtins.getFlake (toString /ho
 - Migrate home: copy/rsync `/home/admin` → `/home/John` (or move carefully), then fix ownership.
 - Syncthing (John): shared `modules/features/syncthing/syncthing.nix` plus host
   `katana-syncthing.nix` (GUI `http://127.0.0.1:8384`, folder **Documents** →
-  `/home/John/Documents`, device **zenbook**).
+  `/home/John/Documents`). Device IDs are **not** in the flake — pair in the GUI.
 - Keep Syncthing’s device ID stable: copy the existing
   `/home/John/.config/syncthing` (or old admin config) into place before the
-  first start. A fresh config gets a new ID and zenbook will not recognize this
-  machine until you update both host syncthing modules with the new IDs.
+  first start. A fresh config gets a new ID; re-pair zenbook/hp_computer in the
+  Syncthing GUI (do not commit IDs to git).
 - Also ensure `/home/John/Documents` exists (tmpfiles creates it when the
   katana syncthing feature is active).
 

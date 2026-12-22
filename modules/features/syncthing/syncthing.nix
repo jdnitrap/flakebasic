@@ -1,5 +1,7 @@
-# Shared Syncthing for John. Host GUI/folders/devices go in
+# Shared Syncthing for John. Host GUI/folders go in
 # zenbook-syncthing.nix / katana-syncthing.nix / hp_computer-syncthing.nix.
+# Never commit device IDs — pair in the GUI (overrideDevices/Folders = false).
+# Optional private notes: devices.local.nix (gitignored); see devices.local.nix.example.
 {
   flake.modules.nixos."syncthing" =
   { ... }:
