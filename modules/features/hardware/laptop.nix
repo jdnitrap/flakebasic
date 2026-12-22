@@ -1,10 +1,15 @@
 # Shared laptop QoL: power, trim, firmware updates, memory safety, journal, tmpfs.
 #
-# Upstream PPD has After=multi-user + After=display-manager while also being pulled
-# into the boot graph; that races GNOME and can cycle. Reset After= (empty first
-# line, systemd.unit(5)), start before the display manager, and do not use
-# Before=multi-user with WantedBy=multi-user (that cycle leaves PPD inactive and
-# hides GNOME Power Saver / Balanced / Performance).
+# power-profiles-daemon (GNOME Power Saver / Balanced / Performance):
+# Upstream unit has After=multi-user.target + After=display-manager.target while
+# also being pulled into the boot graph. Combined with WantedBy=multi-user and
+# Before=multi-user that creates an ordering cycle; systemd deletes the start
+# job, PPD stays dead, and GNOME Quick Settings omit Power Mode for that
+# session (sometimes it appears later via D-Bus activation — intermittent).
+#
+# Fix: reset After=/Before= (empty assignment, systemd.unit(5)), depend only on
+# dbus, start before the display manager, WantedBy=multi-user without
+# Before=multi-user.
 {
   flake.modules.nixos."laptop" =
   { config, pkgs, lib, ... }:
@@ -14,14 +19,20 @@
     services.power-profiles-daemon.enable = true;
     systemd.services.power-profiles-daemon = {
       wantedBy = lib.mkForce [ "multi-user.target" ];
+      # Prefer NixOS attrs empty so we do not re-add multi-user ordering.
+      after = lib.mkForce [ ];
+      before = lib.mkForce [ ];
       unitConfig = {
         After = [
-          ""
+          "" # reset upstream After=multi-user.target display-manager.target
           "basic.target"
           "dbus.socket"
+          "dbus.service"
         ];
         Before = [
+          "" # reset any Before=multi-user.target from older overrides
           "display-manager.service"
+          "display-manager.target"
           "graphical.target"
         ];
       };
